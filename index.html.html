@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inglês para Jaqueline</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #fff, #ff4d4d);
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #b30000;
+      margin-bottom: 20px;
+    }
+    button {
+      margin: 10px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      background: #ff4d4d;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #b30000;
+    }
+    #theme-select, #quiz, #result {
+      display: none;
+    }
+    .question {
+      margin: 20px 0;
+      font-size: 18px;
+    }
+    .options button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+    }
+    .score {
+      font-size: 20px;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📘 Inglês para Jaqueline</h1>
+    
+    <!-- Tela de níveis -->
+    <div id="level-select">
+      <p>Escolha o nível para começar:</p>
+      <button onclick="selectLevel('basico')">Básico</button>
+      <button onclick="selectLevel('intermediario')">Intermediário</button>
+      <button onclick="selectLevel('avancado')">Avançado</button>
+    </div>
+    
+    <!-- Tela de temas -->
+    <div id="theme-select">
+      <p id="chosen-level"></p>
+      <p>Agora escolha o tema:</p>
+      <div id="theme-buttons"></div>
+    </div>
+
+    <!-- Tela do quiz -->
+    <div id="quiz">
+      <div id="question-container"></div>
+      <div class="score" id="score"></div>
+    </div>
+
+    <!-- Resultado final -->
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = {
+      basico: {
+        vocabulario: [
+          { question: "How do you say 'cachorro' in English?", options: ["Dog", "Cat", "Fish", "Bird"], answer: "Dog" },
+          { question: "What is the opposite of 'hot'?", options: ["Cold", "Big", "Fast", "Warm"], answer: "Cold" }
+        ],
+        gramatica: [
+          { question: "Complete: I ___ a student.", options: ["am", "is", "are", "be"], answer: "am" },
+          { question: "Choose the correct: She ___ my friend.", options: ["am", "is", "are", "be"], answer: "is" }
+        ],
+        traducao: [
+          { question: "Traduza: 'Eu gosto de maçãs'.", options: ["I like apples", "I likes apple", "I like apple", "I liked apples"], answer: "I like apples" },
+          { question: "Traduza: 'Nós somos felizes'.", options: ["We is happy", "We are happy", "We happy", "We be happy"], answer: "We are happy" }
+        ],
+        phrasal: [
+          { question: "O que significa 'wake up'?", options: ["Acordar", "Dormir", "Levantar algo", "Esperar"], answer: "Acordar" },
+          { question: "O que significa 'turn on'?", options: ["Ligar", "Desligar", "Virar", "Esperar"], answer: "Ligar" }
+        ]
+      },
+      intermediario: {
+        vocabulario: [
+          { question: "Synonym of 'begin'?", options: ["Start", "End", "Finish", "Close"], answer: "Start" },
+          { question: "Opposite of 'easy'?", options: ["Hard", "Simple", "Quick", "Fast"], answer: "Hard" }
+        ],
+        gramatica: [
+          { question: "Choose the correct sentence:", options: ["She don't like apples.", "She doesn't like apples.", "She not like apples."], answer: "She doesn't like apples." },
+          { question: "What is the plural of 'child'?", options: ["Childs", "Children", "Childes", "Childrens"], answer: "Children" }
+        ],
+        traducao: [
+          { question: "Traduza: 'Eu estudei ontem.'", options: ["I study yesterday.", "I studied yesterday.", "I was study yesterday."], answer: "I studied yesterday." },
+          { question: "Traduza: 'Eles foram ao parque.'", options: ["They go to the park.", "They went to the park.", "They goes to the park."], answer: "They went to the park." }
+        ],
+        phrasal: [
+          { question: "Significado de 'give up'?", options: ["Desistir", "Dar", "Subir", "Levantar"], answer: "Desistir" },
+          { question: "Significado de 'look after'?", options: ["Cuidar", "Procurar", "Olhar", "Esperar"], answer: "Cuidar" }
+        ]
+      },
+      avancado: {
+        vocabulario: [
+          { question: "Synonym of 'quickly'?", options: ["Fast", "Late", "Weak", "Slow"], answer: "Fast" },
+          { question: "Opposite of 'ancient'?", options: ["Modern", "Old", "Historic", "Classic"], answer: "Modern" }
+        ],
+        gramatica: [
+          { question: "Correct conditional: If I ___ more time, I would travel.", options: ["have", "had", "has"], answer: "had" },
+          { question: "Identify the correct sentence:", options: ["He suggested that I go.", "He suggested me to go.", "He suggested I to go."], answer: "He suggested that I go." }
+        ],
+        traducao: [
+          { question: "Traduza: 'Se eu tivesse dinheiro, viajaria.'", options: ["If I had money, I would travel.", "If I have money, I travel.", "If I has money, I will travel."], answer: "If I had money, I would travel." },
+          { question: "Traduza: 'Ela já tinha saído quando eu cheguei.'", options: ["She had already left when I arrived.", "She already left when I arrive.", "She leaves when I arrived."], answer: "She had already left when I arrived." }
+        ],
+        phrasal: [
+          { question: "Significado de 'carry on'?", options: ["Continuar", "Carregar", "Segurar", "Desistir"], answer: "Continuar" },
+          { question: "Significado de 'come across'?", options: ["Encontrar por acaso", "Atravessar", "Vir para", "Comparar"], answer: "Encontrar por acaso" }
+        ]
+      }
+    };
+
+    let currentQuestions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function selectLevel(level) {
+      document.getElementById('level-select').style.display = 'none';
+      const themeDiv = document.getElementById('theme-select');
+      const buttons = Object.keys(questions[level])
+        .map(theme => `<button onclick="startQuiz('${level}','${theme}')">${theme}</button>`)
+        .join('');
+      document.getElementById('theme-buttons').innerHTML = buttons;
+      document.getElementById('chosen-level').innerText = `Nível escolhido: ${level}`;
+      themeDiv.style.display = 'block';
+    }
+
+    function startQuiz(level, theme) {
+      currentQuestions = [...questions[level][theme]];
+      currentQuestionIndex = 0;
+      score = 0;
+      document.getElementById('theme-select').style.display = 'none';
+      document.getElementById('quiz').style.display = 'block';
+      document.getElementById('result').style.display = 'none';
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (currentQuestionIndex < currentQuestions.length) {
+        const q = currentQuestions[currentQuestionIndex];
+        const container = document.getElementById('question-container');
+        container.innerHTML = `
+          <div class="question">(${currentQuestionIndex+1}) ${q.question}</div>
+          <div class="options">
+            ${q.options.map(opt => `<button onclick="checkAnswer('${opt}')">${opt}</button>`).join('')}
+          </div>
+        `;
+        document.getElementById('score').innerText = `Pontuação: ${score}`;
+      } else {
+        endQuiz();
+      }
+    }
+
+    function checkAnswer(answer) {
+      if (answer === currentQuestions[currentQuestionIndex].answer) {
+        score++;
+      }
+      currentQuestionIndex++;
+      showQuestion();
+    }
+
+    function endQuiz() {
+      document.getElementById('quiz').style.display = 'none';
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('result').innerHTML = `<h2>Você acertou ${score} de ${currentQuestions.length} questões!</h2><button onclick="location.reload()">Jogar novamente</button>`;
+    }
+  </script>
+</body>
+</html>
